@@ -1,18 +1,17 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import './index.css';
-import App from './App.tsx';
-import { Home, About, Contact, NotFound } from './pages';
-import { 
-  BlogLayout, 
-  BlogList, 
-  BlogPostById, 
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import './index.css'
+import App from './App.tsx'
+import { About, Contact, Home, NotFound } from './pages'
+import {
+  BlogLayout,
+  BlogList,
+  BlogPostById,
   BlogPostBySlug,
   CategoryList,
-  CategoryPosts 
-} from './pages/blog';
-
+  CategoryPosts,
+} from './pages/blog'
 
 // Create router with React Router v7
 const router = createBrowserRouter([
@@ -62,12 +61,13 @@ const router = createBrowserRouter([
       },
     ],
   },
-]);
+])
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <RouterProvider router={router} />
-  </StrictMode>,
-);
-
-
+const rootElement = document.getElementById('root')
+if (rootElement) {
+  createRoot(rootElement).render(
+    <StrictMode>
+      <RouterProvider router={router} />
+    </StrictMode>
+  )
+}

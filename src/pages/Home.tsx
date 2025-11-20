@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
-import reactLogo from '../assets/react.svg';
-import viteLogo from '/vite.svg';
+import { Link } from 'react-router-dom'
+import viteLogo from '/vite.svg'
+import reactLogo from '../assets/react.svg'
 
 export default function Home() {
   return (
@@ -15,21 +15,22 @@ export default function Home() {
       </div>
       <h1>React Router v7 + Vite</h1>
       <div className="card">
-        <p>
-          Welcome to your React app with React Router v7!
-        </p>
+        <p>Welcome to your React app with React Router v7!</p>
         <nav style={{ marginTop: '2rem' }}>
-          <Link to="/about" className="link-button">About</Link>
+          <Link to="/about" className="link-button">
+            About
+          </Link>
           {' | '}
-          <Link to="/contact" className="link-button">Contact</Link>
+          <Link to="/contact" className="link-button">
+            Contact
+          </Link>
           {' | '}
-          <Link to="/blog" className="link-button">Blog (Nested Routes)</Link>
+          <Link to="/blog" className="link-button">
+            Blog (Nested Routes)
+          </Link>
         </nav>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <p className="read-the-docs">Click on the Vite and React logos to learn more</p>
     </div>
-  );
+  )
 }
-
