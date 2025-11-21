@@ -28,6 +28,14 @@ export default function Home() {
           <Link to="/blog" className="link-button">
             Blog (Nested Routes)
           </Link>
+          {' | '}
+          <Link to="/api-examples/posts" className="link-button">
+            API Examples (React Query + Axios)
+          </Link>
+          {' | '}
+          <Link to="/tailwind-demo" className="link-button">
+            Tailwind CSS Demo
+          </Link>
         </nav>
       </div>
       <p className="read-the-docs">Click on the Vite and React logos to learn more</p>

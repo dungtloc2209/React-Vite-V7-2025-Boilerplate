@@ -84,6 +84,18 @@ export default function BlogList() {
               >
                 View by Slug
               </Link>
+              <Link
+                to={`/blog/posts-refactored/${post.id}`}
+                className="link-button"
+                style={{
+                  padding: '0.5rem 1rem',
+                  background: 'rgba(134, 239, 172, 0.2)',
+                  borderRadius: '4px',
+                  display: 'inline-block',
+                }}
+              >
+                🏗️ Clean Architecture
+              </Link>
             </div>
           </div>
         ))}

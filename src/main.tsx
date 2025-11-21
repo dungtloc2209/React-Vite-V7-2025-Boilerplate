@@ -1,17 +1,22 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import './index.css'
 import App from './App.tsx'
-import { About, Contact, Home, NotFound } from './pages'
+import { About, Contact, Home, NotFound, TailwindDemo } from './pages'
 import {
   BlogLayout,
   BlogList,
   BlogPostById,
+  BlogPostByIdRefactored,
   BlogPostBySlug,
   CategoryList,
   CategoryPosts,
 } from './pages/blog'
+import { CreatePost, PostDetail, PostsList } from './pages/api-examples'
+import { queryClient } from './lib/react-query'
 
 // Create router with React Router v7
 const router = createBrowserRouter([
@@ -32,6 +37,10 @@ const router = createBrowserRouter([
         path: 'contact',
         element: <Contact />,
       },
+      {
+        path: 'tailwind-demo',
+        element: <TailwindDemo />,
+      },
       // Nested blog routes with dynamic parameters
       {
         path: 'blog',
@@ -44,6 +53,10 @@ const router = createBrowserRouter([
           {
             path: 'posts/:id',
             element: <BlogPostById />,
+          },
+          {
+            path: 'posts-refactored/:id',
+            element: <BlogPostByIdRefactored />,
           },
           {
             path: 'posts/slug/:slug',
@@ -59,6 +72,24 @@ const router = createBrowserRouter([
           },
         ],
       },
+      // API Examples - React Query + Axios
+      {
+        path: 'api-examples',
+        children: [
+          {
+            path: 'posts',
+            element: <PostsList />,
+          },
+          {
+            path: 'posts/:id',
+            element: <PostDetail />,
+          },
+          {
+            path: 'posts/create',
+            element: <CreatePost />,
+          },
+        ],
+      },
     ],
   },
 ])
@@ -67,7 +98,10 @@ const rootElement = document.getElementById('root')
 if (rootElement) {
   createRoot(rootElement).render(
     <StrictMode>
-      <RouterProvider router={router} />
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+        <ReactQueryDevtools initialIsOpen={false} />
+      </QueryClientProvider>
     </StrictMode>
   )
 }
